@@ -96,12 +96,12 @@
                 <h6 class="rounded opacity-75 bg-white d-inline"><strong>Select your session</strong></h6>
             </div>
 
-            <div class="session_card">
-                <% concert.Session.forEach(function(session) { %>
+            <% concert.Session.forEach(function(session) { %>
                 <% const date = session.Time %>
                 <% const month = date.toLocaleDateString("en-US", { month: "short" }); // "Feb" %>
                 <% const day = date.toLocaleDateString("en-US", { day: "numeric" });   // "15" %>
                 <% const weekday = date.toLocaleDateString("en-US", { weekday: "short" });  %>
+                <div class="session_card my-3">
                 <div style="text-align: center; width: 60px;">
                     <div style="font-size: 16px; font-weight: bold;"><%= month%></div>
                     <div style="font-size: 28px;"><strong><%= day%></strong></div>

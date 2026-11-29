@@ -1,4 +1,4 @@
- const orderData = JSON.parse(localStorage.getItem("myOrder"));
+ const orderData = JSON.parse(sessionStorage.getItem("myOrder"));
 
   if (!orderData) {
     alert("No order found!");
@@ -43,7 +43,7 @@
 
     const ticketId = "Ticket-" + Math.floor(Math.random() * 9999);
 
-    localStorage.removeItem("myOrder");
+    sessionStorage.removeItem("myOrder");
 
     document.getElementById("checkout").style.display = "none";
     document.getElementById("confirmation").style.display = "block";

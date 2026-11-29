@@ -78,6 +78,10 @@ app.get("/menu.html", requireLogin, (req, res) => {
   res.sendFile("menu.html", { root: "static" });
 });
 
+app.get("/payment.html", (req, res) => {
+  res.sendFile("payment.html", { root: "static" });
+});
+
 app.listen(PORT, async () => {
   console.log(`Server is listening on http://127.0.0.1:${PORT}`);
   await check_db_connection();
