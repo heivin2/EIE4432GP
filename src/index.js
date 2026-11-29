@@ -9,6 +9,7 @@ import session from 'express-session'
 import {client, db} from "./db.js";
 // import login from "./login.js";
 import concert from "./concert.js";
+import sessions from "./concert_session.js"
 
 const app = express();
 const PORT = 8080;
@@ -51,6 +52,7 @@ app.use(
 );
 app.use(express.urlencoded({ extended: true }));
 app.use('/concerts', concert);
+app.use("/sessions", sessions);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
