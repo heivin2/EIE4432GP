@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const seatNum = parseInt(seatId.slice(1));
         if (posts.session.seats[`maintenance_${seatZone}`].includes(seatNum)){
             seats[i].classList.add('maintenance');
-            console.log(seats[i]+"added");
+            (seats[i]+"added");
         }
         else if (posts.session.seats[`booked_${seatZone}`].includes(seatNum)){
             seats[i].classList.add('booked');
-            console.log(seats[i]+"vadded");
+            (seats[i]+"vadded");
         }
   }
 for (let i = 0; i < seats.length; i++) {

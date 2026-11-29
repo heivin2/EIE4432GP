@@ -22,11 +22,11 @@ router.get('/:id', async (req, res)=>{
       }
       const session = await fetch_session(req.params.id);
       if (!session) {
-        console.log(session);
+        (session);
         res.status(404).send("session not found");
       } else {
         // res.render("session_page.ejs", {session});
-        console.log(session);
+        (session);
         res.render('booking.ejs', {session});
       }
 });
@@ -39,11 +39,11 @@ router.post('/', async (req, res)=>{
       }
       const session = await fetch_seats(id);
       if (!session) {
-        console.log(session);
+        (session);
         res.status(404).send("session not found");
       } else {
         // res.render("session_page.ejs", {session});
-        console.log(session);
+        (session);
         res.json(session);
       }
 });
