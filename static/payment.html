@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <style>
+    body {
+    text-align: center;
+    padding: 50px; 
+}
+    .box { 
+    border: 1px solid #ccc;
+    padding: 20px; 
+    display: inline-block; 
+}
+ .confirmation {
+    border: 3px dashed #333;
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-top: 20px;
+  }
+  </style>
+</head>
+<body>
+
+  <div id="checkout-screen">
+    <h2>Review Order</h2>
+    <div class="box">
+      <p id="displayseats"></p>
+      <p id="total"></p>
+    </div>
+    
+    <br>
+    
+    <h3>Enter Card</h3>
+    <input type="text" id="cardnum">
+    <button onclick="processPayment()">Pay Now</button>
+  </div>
+
+  <div id="ticket-screen" style="display: none;">
+    <h2 style="color: green;">Payment Successful!</h2>
+    <div class="confirmation" style="border: 2px black;">
+      <h3>E-TICKET</h3>
+      <p>Concert: <span id="concert"></span></p>
+      <p>Seats: <span id="ticket-seats"></span></p>
+      <h1 id="id"></h1>
+    </div>
+  </div>
+
+<script src="scripts/payment.js"></script>
+</body>
+</html>
