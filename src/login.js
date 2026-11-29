@@ -46,14 +46,21 @@ passport.deserializeUser(function(user, cb) {
   });
 });
 
-router.get('/', function(req, res, next) {
+router.get('/login', function(req, res, next) {
   res.render('login.ejs');
 });
 
-router.post('/password', passport.authenticate('local', {
+router.post('/login/password', passport.authenticate('local', {
   successRedirect: '/',
   failureRedirect: '/login'
 }));
+
+router.post('/logout', function(req, res, next) {
+  req.logout(function(err) {
+    if (err) { return next(err); }
+    res.redirect('/');
+  });
+});
 
 export default router;
 
