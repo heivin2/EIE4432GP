@@ -17,11 +17,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     let seatId = seats[i].getAttribute('data-seat');
     let seatZone = seatId.slice(0,1);
     const seatNum = parseInt(seatId.slice(1));
-        if (posts.session.seats[`Unavliable_${seatZone}`].includes(seatNum)){
+        if (posts.session.seats[`maintenance_${seatZone}`].includes(seatNum)){
             seats[i].classList.add('maintenance');
             console.log(seats[i]+"added");
         }
-        else if (posts.session.seats[`Occupy_${seatZone}`].includes(seatNum)){
+        else if (posts.session.seats[`booked_${seatZone}`].includes(seatNum)){
             seats[i].classList.add('booked');
             console.log(seats[i]+"vadded");
         }
