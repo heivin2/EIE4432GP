@@ -37,7 +37,12 @@
   .venue h3 { margin-top: 0; }
 
   /* 3. The Seats */
-  .row { display: flex; gap: 10px; margin-bottom: 10px; justify-content: center; }
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 10px;
+    justify-content: center;
+  }
   
   .seat {
     width: 40px;
@@ -86,22 +91,22 @@
     <!-- Venue 1 (Left) -->
     <div class="venue">
       <h3>Section A (Left)</h3>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="A1">A1</div>
         <div class="seat" data-seat="A2">A2</div>
         <div class="seat booked" data-seat="A3">A3</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="A4">A4</div>
         <div class="seat" data-seat="A5">A5</div>
         <div class="seat" data-seat="A6">A6</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="A7">A7</div>
         <div class="seat" data-seat="A8">A8</div>
         <div class="seat" data-seat="A9">A9</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="A10">A10</div>
         <div class="seat" data-seat="A11">A11</div>
         <div class="seat" data-seat="A12">A12</div>
@@ -111,22 +116,22 @@
     <!-- Venue 2 (Right) -->
     <div class="venue">
       <h3>Section B (Right)</h3>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="B1">B1</div>
         <div class="seat booked" data-seat="B2">B2</div>
         <div class="seat" data-seat="B3">B3</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="B4">B4</div>
         <div class="seat maintenance" data-seat="B5">B5</div>
         <div class="seat" data-seat="B6">B6</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="B7">B7</div>
         <div class="seat" data-seat="B8">B8</div>
         <div class="seat" data-seat="B9">B9</div>
       </div>
-      <div class="row">
+      <div class="grid">
         <div class="seat" data-seat="B10">B10</div>
         <div class="seat" data-seat="B11">B11</div>
         <div class="seat" data-seat="B12">B12</div>
@@ -139,7 +144,7 @@
     <button onclick="checkout()">Proceed to Checkout</button>
   </div>
  </form>
-<script src="scripts/payment.js">
+<script src="scripts/booking.js">
 
 </script>
 </body>

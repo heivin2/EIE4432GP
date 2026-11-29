@@ -31,7 +31,7 @@ for (let i = 0; i < seats.length; i++) {
     };
 }
 
-function checkout() {
+function goToCheckout() {
     if (selectedSeats === "") {
         alert("Please select at least one seat.");
         return;
@@ -45,4 +45,6 @@ function checkout() {
         totalPrice: totalSeats * 450 
     };
 
+    localStorage.setItem("myOrder", JSON.stringify(orderData));
+    window.location.href = "payment.html"; 
 }
