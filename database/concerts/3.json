@@ -1,4 +1,7 @@
 {
+  "_id": {
+    "$oid": "6b09a6b616ff44017d86413e"
+  },
   "name": "The Wilderness Echoes",
   "date": "2027-10-26",
   "venue": "The Rustic Hall, Portland",
@@ -14,7 +17,18 @@
       },
       "Venue": "The Rustic Hall, Portland",
       "price": 350,
-      "soldOut": false
+      "soldOut": false,
+      "seats": {
+        "booked_A": [],
+        "booked_B": [],
+        "maintenance_A": [
+          1
+        ],
+        "maintenance_B": [
+          1
+        ]
+      },
+      "total": 40
     },
     {
       "Time": {
@@ -22,7 +36,20 @@
       },
       "Venue": "The Rustic Hall, Portland",
       "price": 350,
-      "soldOut": false
+      "soldOut": false,
+      "seats": {
+        "booked_A": [
+          8
+        ],
+        "booked_B": [],
+        "maintenance_A": [
+          1
+        ],
+        "maintenance_B": [
+          1
+        ]
+      },
+      "total": 40
     },
     {
       "Time": {
@@ -30,9 +57,21 @@
       },
       "Venue": "The Rustic Hall, Portland",
       "price": 350,
-      "soldOut": false
+      "soldOut": false,
+      "seats": {
+        "booked_A": [],
+        "booked_B": [
+          8
+        ],
+        "maintenance_A": [
+          1
+        ],
+        "maintenance_B": [
+          1
+        ]
+      },
+      "total": 40
     }
-    
   ],
   "description": "Prepare for an intimate, high-energy night of raw indie rock filled with hazy stage lighting, soulful vocals, and reverberating guitar riffs.\n"
 }

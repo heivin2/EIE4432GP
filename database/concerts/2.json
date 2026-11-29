@@ -1,4 +1,7 @@
 {
+  "_id": {
+    "$oid": "6b09a6b616ff44017d86413d"
+  },
   "name": "Siren's Call",
   "date": "2027-03-03",
   "venue": "The Wiltern, Los Angeles",
@@ -14,7 +17,26 @@
       },
       "Venue": "The Wiltern, Los Angeles",
       "price": 350,
-      "soldOut": false
+      "soldOut": false,
+      "seats": {
+        "booked_A": [
+          8
+        ],
+        "booked_B": [
+          6,
+          8
+        ],
+        "maintenance_A": [
+          12
+        ],
+        "maintenance_B": [
+          12
+        ]
+      },
+      "total": 40,
+      "_id": {
+        "$oid": "6b0c81165e0d2ee3f9d6d720"
+      }
     },
     {
       "Time": {
@@ -22,9 +44,27 @@
       },
       "Venue": "The Wiltern, Los Angeles",
       "price": 350,
-      "soldOut": true
+      "soldOut": true,
+      "seats": {
+        "booked_A": [
+          1,
+          2
+        ],
+        "booked_B": [
+          2
+        ],
+        "maintenance_A": [
+          12
+        ],
+        "maintenance_B": [
+          12
+        ]
+      },
+      "total": 40,
+      "_id": {
+        "$oid": "6b0c81235e0d2ee3f9d6d721"
+      }
     }
-    
   ],
   "description": "Prepare for an unforgettable night of soaring vocals, blistering guitar riffs and pure symphonic power metal as Siren’s Call takes over Los Angeles for The “Siren’s Ascension” Tour!\n"
 }
