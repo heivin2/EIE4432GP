@@ -24,14 +24,14 @@ for (let i = 0; i < seats.length; i++) {
         }
 
         if (selectedSeats !== "") {
-            document.getElementById('display-seats').innerText = selectedSeats.slice(0, -1); 
+            document.getElementById('displayseats').innerText = selectedSeats.slice(0, -1); 
         } else {
-            document.getElementById('display-seats').innerText = "None";
+            document.getElementById('displayseats').innerText = "None";
         }
     };
 }
 
-function goToCheckout() {
+function checkout() {
     if (selectedSeats === "") {
         alert("Please select at least one seat.");
         return;
