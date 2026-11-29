@@ -2,250 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seating Chart</title>
+<title>Simple Booking</title>
 <style>
-  /* --- General Layout --- */
-  body {
-    font-family: sans-serif;
-    background-color: #f4f4f4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px;
-  }
+  body { font-family: sans-serif; text-align: center; padding: 20px; }
 
-  /* --- Legend Styles --- */
-  .legend {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 50px;
-  }
-  .legend-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 14px;
+  /* 1. The Stage */
+  .stage {
+    width: 300px;
+    height: 40px;
+    background-color: #333;
+    color: white;
+    line-height: 40px;
+    margin: 0 auto 40px auto;
+    border-radius: 5px;
     font-weight: bold;
-  }
-  .legend-box {
-    width: 50px;
-    height: 30px;
-    border: 1px solid #333;
-    margin-bottom: 8px;
+    letter-spacing: 2px;
   }
 
-  /* --- Patterns for Seats --- */
-  .available { background-color: white; }
-  
-  .booked { 
-    background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, #666 4px, #666 5px);
-  }
-  
-  .maintenance { 
-    background-image: repeating-linear-gradient(45deg, #ccc, #ccc 2px, transparent 2px, transparent 4px), 
-                      repeating-linear-gradient(-45deg, #ccc, #ccc 2px, transparent 2px, transparent 4px); 
-    background-color: white;
+  /* 2. The Venues Container */
+  .venues-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px; /* Space between the two venues */
   }
 
-  /* --- Venue Layout --- */
+  /* Individual Venue */
   .venue {
-    display: flex;
-    gap: 40px;
-    align-items: flex-end;
-    margin-bottom: 40px;
-  }
-
-  .section-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .section-title {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 10px;
-  }
-
-  /* --- Seats Grid --- */
-  .seat-grid {
-    display: grid;
-    gap: 4px;
     border: 2px solid #333;
-    padding: 10px;
-    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
   }
 
-  .seat {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #333;
-    cursor: pointer;
-    transition: transform 0.1s;
-  }
-  .seat:hover:not(.booked):not(.maintenance) {
-    transform: scale(1.1);
-    background-color: #d1e7dd; /* Greenish highlight on hover */
-  }
+  .venue h3 { margin-top: 0; }
 
-  /* --- Specific Section Grids --- */
+  /* 3. The Seats */
+  .row { display: flex; gap: 10px; margin-bottom: 10px; justify-content: center; }
   
-  /* Section B (Left) */
-  #section-B .seat-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* Section A (Center) */
-  .section-A-wrapper {
+  .seat {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #666;
+    background-color: white;
+    cursor: pointer;
     display: flex;
-    flex-direction: column;
-    gap: 20px;
     align-items: center;
-  }
-  .section-A-top .seat-grid, .section-A-middle .seat-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .section-A-middle .seat-grid {
-     grid-template-rows: repeat(6, 1fr);
+    justify-content: center;
+    font-size: 12px;
   }
 
-  /* Section C (Right) */
-  #section-C .seat-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  /* Seat States */
+  .seat:hover { background-color: #ddd; }
+  .seat.selected { background-color: #0d6efd; color: white; border-color: #0d6efd; }
+  .seat.booked { background-color: #dc3545; color: white; cursor: not-allowed; border-color: #dc3545;}
+  .seat.maintenance { background-color: #9e9592; color: white; cursor: not-allowed; border-color: #a19e95; }
 
-  /* --- Stairs --- */
-  .stairs {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #555;
+  /* 4. Summary Area */
+  .summary {
+    margin-top: 40px;
+    padding: 20px;
     border: 1px solid #ccc;
-    padding: 5px 20px;
-    background: #eee;
+    display: inline-block;
+    border-radius: 10px;
   }
-
-  /* --- Section D (Bottom) --- */
-  .section-D {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
   }
-  .section-D .seat-grid {
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-  }
-  .section-D .stairs {
-    margin-top: 0;
-    padding: 20px 5px;
-  }
-
 </style>
 </head>
 <body>
 
-  <!-- Legend -->
-  <div class="legend">
-    <div class="legend-item">
-      <div class="legend-box available"></div>
-      <span>Available</span>
+<div class="stage">STAGE</div>
+
+ 
+  <div class="venues-container">
+    <!-- Venue 1 (Left) -->
+    <div class="venue">
+      <h3>Section A (Left)</h3>
+      <div class="row">
+        <div class="seat" data-seat="A1">A1</div>
+        <div class="seat" data-seat="A2">A2</div>
+        <div class="seat booked" data-seat="A3">A3</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="A4">A4</div>
+        <div class="seat" data-seat="A5">A5</div>
+        <div class="seat" data-seat="A6">A6</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="A7">A7</div>
+        <div class="seat" data-seat="A8">A8</div>
+        <div class="seat" data-seat="A9">A9</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="A10">A10</div>
+        <div class="seat" data-seat="A11">A11</div>
+        <div class="seat" data-seat="A12">A12</div>
+      </div>
     </div>
-    <div class="legend-item">
-      <div class="legend-box booked"></div>
-      <span>Booked</span>
-    </div>
-    <div class="legend-item">
-      <div class="legend-box maintenance"></div>
-      <span>Maintenance</span>
+
+    <!-- Venue 2 (Right) -->
+    <div class="venue">
+      <h3>Section B (Right)</h3>
+      <div class="row">
+        <div class="seat" data-seat="B1">B1</div>
+        <div class="seat booked" data-seat="B2">B2</div>
+        <div class="seat" data-seat="B3">B3</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="B4">B4</div>
+        <div class="seat maintenance" data-seat="B5">B5</div>
+        <div class="seat" data-seat="B6">B6</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="B7">B7</div>
+        <div class="seat" data-seat="B8">B8</div>
+        <div class="seat" data-seat="B9">B9</div>
+      </div>
+      <div class="row">
+        <div class="seat" data-seat="B10">B10</div>
+        <div class="seat" data-seat="B11">B11</div>
+        <div class="seat" data-seat="B12">B12</div>
+      </div>
     </div>
   </div>
 
-  <!-- Venue Area (Top 3 sections) -->
-  <div class="venue">
-    
-    <!-- Section B -->
-    <div class="section-column" id="section-B">
-      <div class="section-title">B</div>
-      <div class="seat-grid" id="grid-B">
-        <!-- Seats will be generated by JS -->
-      </div>
-      <div class="stairs">stairs</div>
-    </div>
-
-    <!-- Section A -->
-    <div class="section-A-wrapper">
-      <div class="section-A-top">
-        <div class="seat-grid" id="grid-A-top"></div>
-      </div>
-      <div class="section-A-middle">
-        <div class="section-title" style="text-align:center;">A</div>
-        <div class="seat-grid" id="grid-A-middle"></div>
-      </div>
-    </div>
-
-    <!-- Section C -->
-    <div class="section-column" id="section-C">
-      <div class="section-title">C</div>
-      <div class="seat-grid" id="grid-C">
-        <!-- Seats will be generated by JS -->
-      </div>
-      <div class="stairs">stairs</div>
-    </div>
-
+  <div class="summary">
+    <h4>Selected Seats: <span id="display-seats">None</span></h4>
+    <button onclick="checkout()">Proceed to Checkout</button>
   </div>
+ </form>
+<script src="scripts/payment.js">
 
-  <!-- Section D (Bottom) -->
-  <div class="section-D">
-    <div class="stairs">stairs</div>
-    <div class="seat-grid" id="grid-D">
-       <!-- Seats will be generated by JS -->
-    </div>
-    <div class="stairs">stairs</div>
-  </div>
-
-  <script>
-    // A helper function to generate seats dynamically so you don't have to write 100 <div> tags
-    function generateSeats(containerId, totalSeats, bookedPercent, maintenancePercent) {
-      const container = document.getElementById(containerId);
-      
-      for (let i = 0; i < totalSeats; i++) {
-        const seat = document.createElement('div');
-        seat.classList.add('seat');
-        
-        // Randomly assign status for demonstration purposes
-        const rand = Math.random() * 100;
-        if (rand < bookedPercent) {
-          seat.classList.add('booked');
-        } else if (rand < bookedPercent + maintenancePercent) {
-          seat.classList.add('maintenance');
-        } else {
-          seat.classList.add('available');
-        }
-
-        // Add click event to select seat
-        seat.addEventListener('click', function() {
-          if (!this.classList.contains('booked') && !this.classList.contains('maintenance')) {
-            this.classList.toggle('selected');
-            // Toggle a green background for selected seats
-            if (this.classList.contains('selected')) {
-              this.style.backgroundColor = '#198754'; 
-            } else {
-              this.style.backgroundColor = ''; // Reverts to CSS class
-            }
-          }
-        });
-
-        container.appendChild(seat);
-      }
-    }
-
-    // Generate the seats (Total Seats, % Booked, % Maintenance)
-    generateSeats('grid-B', 18, 30, 10);
-    generateSeats('grid-A-top', 5, 20, 0);
-    generateSeats('grid-A-middle', 30, 40, 10);
-    generateSeats('grid-C', 18, 50, 5);
-    generateSeats('grid-D', 24, 15, 10);
-
-  </script>
+</script>
 </body>
 </html>
