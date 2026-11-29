@@ -3,43 +3,63 @@
 <head>
   <title>Payment</title>
   <style>
-    body {
+
+.container{
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
     text-align: center;
-    padding: 50px; 
+
 }
     .box { 
+    max-width: 500px;    
+    text-align: right;
     border: 1px solid #ccc;
-    padding: 20px; 
+    padding: 50px ; 
     display: inline-block; 
 }
  .confirmation {
-    border: 3px dashed #333;
-    background-color: #f9f9f9;
-    padding: 30px;
+    max-width: 800px;
+    border: 3px dashed #000000;
+    background-color: #f5ecec;
+    margin: 50px auto;
+    padding: 20px;
     border-radius: 10px;
-    display: inline-block;
     margin-top: 20px;
+    text-align: center;
+    font-size: 24px;
   }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
 
-  <div id="checkout-screen">
-    <h2>Review Order</h2>
+  <div id="checkout" class="container">
+    <i class="fa fa-shopping-cart" style="font-size:50px; color: orange;"></i>
+    <h2 style="color: orange; margin: 10px auto ">Review Order</h2>
     <div class="box">
       <p id="displayseats"></p>
       <p id="total"></p>
     </div>
     
-    <br>
+  
     
-    <h3>Enter Card</h3>
-    <input type="text" id="cardnum">
-    <button onclick="processPayment()">Pay Now</button>
+    <h3 style="font-size: 25px;">Enter Credit Card details</h3>
+    <input type="text" id="cardnum" placeholder="Credit card number" style="font-size: 20px; width: 635px; text-align: center;">
+    
+    <div class="row" style="gap: 15px; font-size: 25px;">
+        <input type="text" id="expnum" placeholder="Expire date" style="font-size: 20px; margin: 10px auto; text-align: center;">
+    
+        <input type="text" id="cvc" placeholder="CVC" style="font-size: 20px; margin: 10px auto; text-align: center;">
+        <button onclick="processPayment()" style="font-size: 20px; padding-left: 20px;">Pay Now<i class="fa fa-shopping-cart"></i></button>
+    </div>
   </div>
 
-  <div id="ticket-screen" style="display: none;">
+  <div id="confirmation" class="confirmation" style="display: none;">
     <h2 style="color: green;">Payment Successful!</h2>
+    <h3 style="color: red;">At concert day, please show this ticket to concert staff</h3>
     <div class="confirmation" style="border: 2px black;">
       <h3>E-TICKET</h3>
       <p>Concert: <span id="concert"></span></p>

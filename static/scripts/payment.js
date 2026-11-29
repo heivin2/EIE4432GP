@@ -4,12 +4,29 @@
     alert("No order found!");
     window.location.href = "booking.html"; 
   } else {
-    document.getElementById("displayseats").innerText = "Seats: " + orderData.seats;
-    document.getElementById("total").innerText = "Total: $" + orderData.totalPrice;
+    document.getElementById("displayseats").innerHTML="<h2 style='font-size: 36px;'><strong>Seats:</strong>"+ orderData.seats +"</h2>";
+    document.getElementById("total").innerHTML = "<h2 style='font-size: 36px;'><strong>Total: $</strong>" + orderData.totalPrice; +"</h2>"
   }
 
   function processPayment() {
     const card = document.getElementById("cardnum").value;
+    const expdate = document.getElementById("expnum").value;
+    const cvc = document.getElementById("cvc").value;
+
+    if (expdate === "") {
+      alert("Please enter the expire date.");
+      return;
+    } 
+    if (cvc === "") {
+      alert("Please enter the cvc");
+      return;
+    } else if (cvc.length > 3){
+        alert("Please enter a 3 digits number only (CVC)")
+        return;
+    } else if (cvc.length < 3){
+        alert("Please enter a 3 digits number (CVC)")
+        return;
+    }
 
     if (card === "") {
       alert("Please enter a card number.");
@@ -26,11 +43,10 @@
 
     const ticketId = "Ticket-" + Math.floor(Math.random() * 9999);
 
-  
     localStorage.removeItem("myOrder");
 
-    document.getElementById("checkout-screen").style.display = "none";
-    document.getElementById("ticket-screen").style.display = "block";
+    document.getElementById("checkout").style.display = "none";
+    document.getElementById("confirmation").style.display = "block";
     document.getElementById("concert").innerText = orderData.concertName;
     document.getElementById("ticket-seats").innerText = orderData.seats;
     document.getElementById("id").innerText = ticketId;
