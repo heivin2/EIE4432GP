@@ -1,11 +1,37 @@
-const seats = document.querySelectorAll('.seat');
-let selectedSeats = ""; 
 
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = sessionStorage.getItem('id');
+  const response = await fetch(`/sessions/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        id: id
+    })
+  });
+  const posts = await response.json();
+  const seats = document.querySelectorAll('.seat');
+  let selectedSeats = ""; 
+  for (let i = 0; i < seats.length; i++) {
+    let seatId = seats[i].getAttribute('data-seat');
+    let seatZone = seatId.slice(0,1);
+    const seatNum = parseInt(seatId.slice(1));
+        if (posts.session.seats[`Unavliable_${seatZone}`].includes(seatNum)){
+            seats[i].classList.add('maintenance');
+            console.log(seats[i]+"added");
+        }
+        else if (posts.session.seats[`Occupy_${seatZone}`].includes(seatNum)){
+            seats[i].classList.add('booked');
+            console.log(seats[i]+"vadded");
+        }
+  }
 for (let i = 0; i < seats.length; i++) {
     
-    seats[i].onclick = function() {
-        let seatId = this.getAttribute('data-seat');
-        
+    seats[i].addEventListener('click', function() {
+        let seatId = seats[i].getAttribute('data-seat');
+
+
         if (this.classList.contains('booked')) {
             alert("This seat is already booked!");
             return;
@@ -28,9 +54,9 @@ for (let i = 0; i < seats.length; i++) {
         } else {
             document.getElementById('displayseats').innerText = "None";
         }
-    };
-}
-
+    });
+    }
+});
 function checkout() {
     if (selectedSeats === "") {
         alert("Please select at least one seat.");
