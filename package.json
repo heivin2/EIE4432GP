@@ -23,11 +23,14 @@
   },
   "homepage": "https://github.com/heivin2/EIE4432GP#readme",
   "dependencies": {
+    "crypto": "^1.0.1",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
     "mongodb": "^7.9.1",
-    "mysql2": "^3.22.5"
+    "mysql2": "^3.22.5",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4"

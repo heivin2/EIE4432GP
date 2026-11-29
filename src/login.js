@@ -1,12 +1,62 @@
-// /*
-// Student ID: 26015839D
-// Student Name: Chui Chun Hei
-// */
+import express from "express";
+import { db, ObjectId } from "./db.js";
+import passport from "passport";
+import LocalStrategy from "passport-local";
+import crypto from "crypto";
 
-// import express from "express";
-// import pool from "./db.js";
+const router = express.Router();
+const user = db.collection("users");
 
-// const router = express.Router();
+passport.use(new LocalStrategy(function verify(username, password, cb) {
+  user.findOne({ username: username })
+    .then(function(row) {
+      if (!row) { return cb(null, false, { message: 'Incorrect username or password.' }); }
+
+      const salt = row.salt?.buffer ? Buffer.from(row.salt.buffer) : row.salt;
+      const storedHash = row.hashed_password?.buffer
+        ? Buffer.from(row.hashed_password.buffer)
+        : row.hashed_password;
+
+      crypto.pbkdf2(password, salt, 310000, 32, 'sha256', function(err, hashedPassword) {
+        if (err) { return cb(err); }
+        if (
+          !Buffer.isBuffer(storedHash) ||
+          storedHash.length !== hashedPassword.length ||
+          !crypto.timingSafeEqual(storedHash, hashedPassword)
+        ) {
+          return cb(null, false, { message: 'Incorrect username or password.' });
+        }
+        return cb(null, row);
+      });
+    })
+    .catch(function(err) {
+      return cb(err);
+    });
+}));
+
+passport.serializeUser(function(user, cb) {
+  process.nextTick(function() {
+    cb(null, { id: user.id, username: user.username });
+  });
+});
+
+passport.deserializeUser(function(user, cb) {
+  process.nextTick(function() {
+    return cb(null, user);
+  });
+});
+
+router.get('/', function(req, res, next) {
+  res.render('login.ejs');
+});
+
+router.post('/password', passport.authenticate('local', {
+  successRedirect: '/',
+  failureRedirect: '/login'
+}));
+
+export default router;
+
 // async function fetch_user(username) {
 //   const sql = 'SELECT * FROM users WHERE username = ?';
 //   const [rows] = await pool.query(sql, [username]);
@@ -136,5 +186,3 @@
 //     });
 //   });
 // });
-
-// export default router;

@@ -7,10 +7,12 @@ import { URL } from "url";
 import express from "express";
 import session from 'express-session'
 import {client, db} from "./db.js";
+import login from './login.js'
+import signin from './signin.js'
 // import login from "./login.js";
 import concert from "./concert.js";
 import sessions from "./concert_session.js"
-
+import passport from "passport";
 const app = express();
 const PORT = 8080;
 
@@ -50,12 +52,21 @@ app.use(
     },
   }),
 );
-app.use(express.urlencoded({ extended: true }));
+app.use(session({
+    secret: "TOOOOOOOOOOO",
+    resave: false,
+    saveUninitialized: true,
+}));
+app.use(express.urlencoded({ extended: false}));
+app.use('/login', login);
+app.use('/signin', signin);
 app.use('/concerts', concert);
 app.use("/sessions", sessions);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
+app.use(passport.initialize());
+app.use(passport.session());
 // Redirect the root path to the existing Lab 4 home page
 app.get("/", async (req, res) => {
   res.render("index.ejs");
@@ -80,6 +91,14 @@ app.get("/menu.html", requireLogin, (req, res) => {
 
 app.get("/payment.html", (req, res) => {
   res.sendFile("payment.html", { root: "static" });
+});
+
+app.get("/login", (req, res) => {
+  res.render("login.ejs");
+});
+
+app.get("/signin", (req, res) => {
+  res.render("signin.ejs");
 });
 
 app.listen(PORT, async () => {
