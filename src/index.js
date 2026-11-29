@@ -58,7 +58,7 @@ app.use(session({
     saveUninitialized: true,
 }));
 app.use(express.urlencoded({ extended: false}));
-app.use('/login', login);
+app.use('/', login);
 app.use('/signin', signin);
 app.use('/concerts', concert);
 app.use("/sessions", sessions);
@@ -69,6 +69,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 // Redirect the root path to the existing Lab 4 home page
 app.get("/", async (req, res) => {
+  console.log(req.user);
   res.render("index.ejs");
 });
 
