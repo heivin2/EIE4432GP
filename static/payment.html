@@ -47,12 +47,12 @@
   
     
     <h3 style="font-size: 25px;">Enter Credit Card details</h3>
-    <input type="text" id="cardnum" maxlength="16" placeholder="Credit card number" style="font-size: 20px; width: 635px; text-align: center;">
+    <input type="text" id="cardnum" maxlength="16" placeholder="Credit card number" style="font-size: 20px; width: 635px; text-align: center;" required>
     
     <div class="row" style="gap: 15px; font-size: 25px;">
-        <input type="text" id="expnum" maxlength="5" placeholder="Expire date" style="font-size: 20px; margin: 10px auto; text-align: center;">
+        <input type="text" id="expnum" maxlength="5" placeholder="Expire date" style="font-size: 20px; margin: 10px auto; text-align: center;" required>
     
-        <input type="text" id="cvc" placeholder="CVC" style="font-size: 20px; margin: 10px auto; text-align: center;">
+        <input type="text" id="cvc" maxlength="3" placeholder="CVC" style="font-size: 20px; margin: 10px auto; text-align: center;" required>
         <button onclick="processPayment()" style="font-size: 20px; padding-left: 20px;">Pay Now<i class="fa fa-shopping-cart"></i></button>
         <button onclick="history.back()">Return</button>
     </div>
