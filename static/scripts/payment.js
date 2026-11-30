@@ -51,6 +51,7 @@
 
     const response = await fetch('/ticket',{
       method: 'POST',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json'
       },

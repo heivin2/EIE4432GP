@@ -26,7 +26,7 @@ async function TicketSend(userid, sessionid, seatid){
 }
 router.post('/', async(req, res) =>{
         const{sessionid, seatid} = await req.body;
-        const userId = req.user.id;
+        const userId = await req.user.id;
         const Ticket = await TicketSend (userId,sessionid, seatid);
         return res.status(200).json({ success: true });
     });
