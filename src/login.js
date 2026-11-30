@@ -62,6 +62,15 @@ router.post('/logout', function(req, res, next) {
   });
 });
 
+router.get('/status', (req, res) => {
+  if (req.isAuthenticated()) {
+    // Send safe, non-sensitive user data back to the client
+    res.json({ isAuthenticated: true, user: { id: req.user.id, username: req.user.username } });
+  } else {
+    res.status(401).json({ isAuthenticated: false, user: null });
+  }
+});
+
 export default router;
 
 // async function fetch_user(username) {

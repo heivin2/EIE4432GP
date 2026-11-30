@@ -53,10 +53,6 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.isAuthenticated = req.isAuthenticated();
-  if (req.isAuthenticated()){
-    res.locals.user.id = req.user.id;
-    res.locals.user.username = req.user.username;
-  }
   next();
 });
 app.use(express.urlencoded({ extended: false}));
