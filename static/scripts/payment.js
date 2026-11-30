@@ -56,9 +56,8 @@
       },
       body: JSON.stringify(myticket)
     });
-
     const result = await response.json();
-
+    console.log(result);
     if (result.success){
     sessionStorage.removeItem("myOrder");
 

@@ -3,15 +3,10 @@ import { db, ObjectId } from "./db.js";
 
 const router = express.Router();
 
-router.post('/', async(req, res) =>{
+async function TicketSend(userid, sessionid, seatid){
     try{
-        const{sessionid, seatid} = await req.body;
-        const userId = await req.user.id;
-        console.log(userId);
-        console.log("Order: ", sessionid, seatid, "received");
-
-        const newticket ={
-            userid: userId,
+            const newticket ={
+            userid: userid,
             sessionid : sessionid,
             seatid :seatid,
             date: new Date()
@@ -22,10 +17,17 @@ router.post('/', async(req, res) =>{
             const seatNum = parseInt(seat.slice(0,1));
             const result = await db.collection('concert').updateOne({"Session._id": new ObjectId(sessionid)},{ "$push" : {[`Session.$.seats.booked_${seatZone}`] :  seatNum } });
             console.log(result);    
-        });
+            
+        });    
     }
-    catch(error){
+        catch(error){
         console.log(error);
-};} 
-);
+    }
+}
+router.post('/', async(req, res) =>{
+        const{sessionid, seatid} = await req.body;
+        const userId = req.user.id;
+        const Ticket = await TicketSend (userId,sessionid, seatid);
+        return res.status(200).json({ success: true });
+    });
 export default router;
