@@ -18,7 +18,7 @@ async function fecth_Ticket(userID){
 
 router.get('/', async (req,res) => {
     if (!req.isAuthenticated()){
-        return res.json(500).send('Not login!');
+        return res.redirect('login');
     }
     else {
         const userID = req.user.id;
