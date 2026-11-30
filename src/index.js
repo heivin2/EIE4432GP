@@ -34,18 +34,18 @@ async function check_db_connection() {
 
 }
 function requireLogin(req, res, next) {
-  if (req.isAuthenticated()) {
+  if (req.session.logged === true) {
     next();
     return;
   }
-  res.redirect("/login");
+  res.redirect("/login.html");
 }
 
 // Serve static files from the "static" folder
 app.use(express.json());
 app.use(
   session({
-    secret: "your-secret-keykey",
+    secret: "your-secret-key",
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -53,19 +53,25 @@ app.use(
     },
   }),
 );
-app.use(passport.initialize());
-app.use(passport.session());
+app.use(session({
+    secret: "TOOOOOOOOOOO",
+    resave: false,
+    saveUninitialized: true,
+}));
 app.use(express.urlencoded({ extended: false}));
 app.use('/', login);
 app.use('/signin', signin);
 app.use('/concerts', concert);
 app.use("/sessions", sessions);
-app.use("/ticket", payment);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
+app.use("/ticket", payment);
+app.use(passport.initialize());
+app.use(passport.session());
 // Redirect the root path to the existing Lab 4 home page
 app.get("/", async (req, res) => {
+  console.log(req.user);
   res.render("index.ejs");
 });
 
@@ -78,7 +84,7 @@ app.get("/about", (req, res) => {
   res.render("about.ejs");
 });
 
-app.get("/my_ticket" ,requireLogin ,(req, res) => {
+app.get("/my_ticket",(req, res) => {
   res.render("my_ticket.ejs");
 });
 
@@ -86,7 +92,7 @@ app.get("/menu.html", requireLogin, (req, res) => {
   res.sendFile("menu.html", { root: "static" });
 });
 
-app.get("/payment.html", requireLogin, (req, res) => {
+app.get("/payment.html", (req, res) => {
   res.sendFile("payment.html", { root: "static" });
 });
 
@@ -98,8 +104,17 @@ app.get("/signin", (req, res) => {
   res.render("signin.ejs");
 });
 
+
+app.get("/index", (req, res) => {
+  res.render("index.ejs");
+});
+
+app.get("/concert", (req, res) => {
+  res.render("concert_page.ejs");
+});
+
 app.listen(PORT, async () => {
-  console.log(`Server is listening on http://0.0.0.0:${PORT}`);
+  console.log(`Server is listening on http://127.0.0.1:${PORT}`);
   await check_db_connection();
 });
 

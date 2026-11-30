@@ -37,17 +37,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    this.classList.toggle("selected")
     if (this.classList.contains("selected")) {
-      this.classList.remove("selected");
-      let totalSeats = document.querySelectorAll(".seat.selected").length;
-      selectedSeats.filter(seatId);
-      totalPrice = totalSeats * session.price;
-    } else {
-      this.classList.add("selected");
-      let totalSeats = document.querySelectorAll(".seat.selected").length;
       selectedSeats.push(seatId);
-      totalPrice = totalSeats * session.price;
+    } else {
+      selectedSeats = selectedSeats.filter((id) => id !== seatId);
     }
+
+    const totalSeats = selectedSeats.length;
+    totalPrice = totalSeats * session.price;
 
     if (selectedSeats != []) {
       document.getElementById("displayseats").innerText = selectedSeats;
