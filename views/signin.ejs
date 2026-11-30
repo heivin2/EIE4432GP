@@ -19,9 +19,8 @@
     <header>
         <%- include('partials/header.ejs') %>
     </header>
-    <h1 class="text-center my-5">Sign in</h1>
-    <main class="d-flex align-items-center py-4 bg-1 container form-style">
-        <h1>Sign in</h1>
+    <main class="container d-flex flex-column align-items-center py-4 bg-1 form-style">
+        <h1 class="text-center my-5">Sign in</h1>
         <form action="/signin/post" method="post">
             <section>
                 <label class="form-label" for="username">Username</label>
@@ -36,7 +35,7 @@
             <button type="submit" class="btn-solid align-self-start my-3">Sign in</button>
         </form>
     </main>
-    <footer>
+    <footer class="mt-auto mb-0 pb-0">
         <%- include("partials/footer.ejs") %>
     </footer>
 </body>

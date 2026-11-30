@@ -20,7 +20,7 @@
         <%- include('partials/header.ejs') %>
     </header>
     <h1 class="text-center my-5">Login</h1>
-    <main class="d-flex align-items-center py-4 bg-1 container form-style">
+    <main class="container d-flex flex-column align-items-center py-4 bg-1 form-style">
         <form action="/login/password" class="form" method="post">
             <section>
                 <label class="form-label" for="username">Username</label>
@@ -35,7 +35,7 @@
             <button type="submit" class="btn-solid align-self-start my-3">Login</button>
         </form>
     </main>
-    <footer>
+    <footer class="mt-auto mb-0 pb-0">
         <%- include("partials/footer.ejs") %>
     </footer>
 </body>
