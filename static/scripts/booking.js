@@ -1,4 +1,4 @@
-let selectedSeats = "";
+let selectedSeats = [];
 let ConcertName;
 let totalPrice;
 let session;
@@ -40,20 +40,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (this.classList.contains("selected")) {
       this.classList.remove("selected");
       let totalSeats = document.querySelectorAll(".seat.selected").length;
-      selectedSeats = selectedSeats.replace(seatId + ",", "");
+      selectedSeats.filter(seatId);
       totalPrice = totalSeats * session.price;
     } else {
       this.classList.add("selected");
       let totalSeats = document.querySelectorAll(".seat.selected").length;
-      selectedSeats = selectedSeats + seatId + ",";
+      selectedSeats.push(seatId);
       totalPrice = totalSeats * session.price;
     }
 
-    if (selectedSeats !== "") {
-      document.getElementById("displayseats").innerText = selectedSeats.slice(
-        0,
-        -1,
-      );
+    if (selectedSeats != []) {
+      document.getElementById("displayseats").innerText = selectedSeats;
       document.getElementById('displayprice').innerText = `$ ${totalPrice}`
     } else {
       document.getElementById("displayseats").innerText = "None";
@@ -63,7 +60,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 }
 });
 function checkout() {
-  if (selectedSeats === "") {
+  if (selectedSeats == []) {
     alert("Please select at least one seat.");
     return;
   }
@@ -75,7 +72,7 @@ function checkout() {
     seats: selectedSeats,
     totalPrice: totalSeats * session.price,
     concertTime: session.Time,
-    concertId: session._id
+    sessionId: session._id
   };
 
   sessionStorage.setItem("myOrder", JSON.stringify(orderData));

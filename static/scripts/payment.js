@@ -45,7 +45,7 @@
 
   try{
     const myticket = {
-        sessionid: orderData.concertName,
+        sessionid: orderData.sessionId,
         seatid: orderData.seats
     };
 
