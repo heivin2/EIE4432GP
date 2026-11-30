@@ -1,8 +1,3 @@
-/*
-Student ID: 26015839D
-Student Name: Chui Chun Hei
-*/
-
 import express from "express";
 import {db, client, ObjectId} from "./db.js";
 

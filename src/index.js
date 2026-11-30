@@ -1,7 +1,3 @@
-/*
-Student ID: 26015839D
-Student Name: Chui Chun Hei
-*/
 import http from "http";
 import { URL } from "url";
 import express from "express";
@@ -42,7 +38,6 @@ function requireLogin(req, res, next) {
   res.redirect("/login");
 }
 
-// Serve static files from the "static" folder
 app.use(express.json());
 app.use(
   session({
@@ -66,7 +61,6 @@ app.use("/my_ticket", my_ticket);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
-// Redirect the root path to the existing Lab 4 home page
 app.get("/", async (req, res) => {
   res.render("index.ejs");
 });
