@@ -16,17 +16,18 @@
     if (expdate === "") {
       alert("Please enter the expire date.");
       return;
-    } 
+    } else if (expdate.length > 5 || expdate[2] !== "/"){
+        alert("Invalid format! Please use MM/YY (e.g., 10/24)")
+        return;
+    } const month = expdate.slice(0,2);
+    if (month < 1 || month >12){
+      alert("Please enter a valid month")
+    }
+    
     if (cvc === "") {
       alert("Please enter the cvc");
       return;
-    } else if (cvc.length > 3){
-        alert("Please enter a 3 digits number only (CVC)")
-        return;
-    } else if (cvc.length < 3){
-        alert("Please enter a 3 digits number (CVC)")
-        return;
-    }
+    } 
 
     if (card === "") {
       alert("Please enter a card number.");
