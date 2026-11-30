@@ -51,6 +51,10 @@ app.use(
 );
 app.use(passport.initialize());
 app.use(passport.session());
+app.use((req, res, next) => {
+  res.locals.isAuthenticated = req.isAuthenticated();
+  next();
+});
 app.use(express.urlencoded({ extended: false}));
 app.use('/', login);
 app.use('/signin', signin);

@@ -14,9 +14,11 @@
                 <li class="nav-item px-3">
                     <a href="/support" class="nav-link fw-bold link-secondary">SUPPORT</a>
                 </li>
+                <% if (isAuthenticated) { %>
                 <li class="nav-item px-3 text-nowrap">
                     <a href="/my_ticket" class="nav-link fw-bold link-secondary">MY TICKET</a>
                 </li>
+                <% } %>
             </ul>
         </div>
         <form class="flex items-center border-2 rounded border-2 border-white bg-black h-10 w-[260px] xl:w-[300px]"
@@ -28,8 +30,13 @@
                 <i class="bg-transparent bi bi-search search-icon"></i>
             </button>
         </form>
-        <button type="button" class="btn btn-outline-light ms-1" data-bs-toggle="modal" onclick="window.location.href = '/login'"
-            data-bs-target="#loginModal">Login</button>
+        <% if (isAuthenticated) { %>
+        <form action="/logout" method="POST" class="ms-1">
+            <button type="submit" class="btn btn-outline-light">Logout</button>
+        </form>
+        <% } else { %>
+        <button type="button" class="btn btn-outline-light ms-1" onclick="window.location.href = '/login'">Login</button>
+        <% } %>
     </div>
     </div>
 </nav>
