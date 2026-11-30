@@ -1,3 +1,8 @@
+ /*
+Student ID: 26015839D
+Student Name: Chui Chun Hei
+*/
+ 
  const orderData = JSON.parse(sessionStorage.getItem("myOrder"));
 
   if (!orderData) {

@@ -1,3 +1,8 @@
+/*
+Student ID: 26015839D
+Student Name: Chui Chun Hei
+*/
+
 let selectedSeats = [];
 let ConcertName;
 let totalPrice;

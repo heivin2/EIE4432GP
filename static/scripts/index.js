@@ -1,3 +1,8 @@
+/*
+Student ID: 26015839D
+Student Name: Chui Chun Hei
+*/
+
 document.addEventListener('DOMContentLoaded', async () => {
   const response = await fetch('/concerts');
   const posts = await response.json();
@@ -55,3 +60,19 @@ const response = await fetch('/concerts/filter', {
                 `;
     });
 }
+
+
+
+  async function fetchConcerts() {
+const response = await fetch('/login/status', {
+  credentials: 'include'
+})
+  .then(res => res.json())
+  .then(data => {
+    if (data.isAuthenticated) {
+      
+    }
+  });
+  const posts = await response.json();
+  (posts);
+  }

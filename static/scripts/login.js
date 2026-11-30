@@ -1,3 +1,8 @@
+/*
+Student ID: 26015839D
+Student Name: Chui Chun Hei
+*/
+
 const btnLogin = document.getElementById('btn-login');
 const inputUsername = document.getElementById('username');
 const inputPassword = document.getElementById('password');

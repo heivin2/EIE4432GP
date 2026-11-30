@@ -1,3 +1,8 @@
+/*
+Student ID: 26015839D
+Student Name: Chui Chun Hei
+*/
+
 const concert_option = document.getElementById("concert");
 const concert_date1 = document.getElementById("concert_date1");
 const concert_date2 = document.getElementById("concert_date2");
