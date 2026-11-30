@@ -42,7 +42,7 @@
             </session>
         
             <div class="availableticket flex-column">
-                <div style="font-size: 20px; font-weight: bold;">Available</div>
+                <div style="font-size: 20px; font-weight: bold;">History</div>
                 <div class="available row" >
                     <% Ticket.forEach((concert, count1) => { %>
                       <div class="Ticket d-block overflow-none border rounded mb-2">
@@ -53,11 +53,6 @@
                       </div>
                     <% }); %>
                 </div>
-            </div>
-
-            <div class="unavailableticket mt-30 flex-column d-flex flex-warp">
-                <div style="font-size: 20px; font-weight: bold;">Unavailable</div>
-                <div class="available row" ></div>
             </div>
 
         </div>
