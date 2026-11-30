@@ -11,7 +11,8 @@ import login from './login.js'
 import signin from './signin.js'
 // import login from "./login.js";
 import concert from "./concert.js";
-import sessions from "./concert_session.js"
+import sessions from "./concert_session.js";
+import payment from "./payment.js";
 import passport from "passport";
 const app = express();
 const PORT = 8080;

@@ -8,7 +8,7 @@
     document.getElementById("total").innerHTML = "<h2 style='font-size: 36px;'><strong>Total: $</strong>" + orderData.totalPrice; +"</h2>"
   }
 
-  function processPayment() {
+  async function processPayment() {
     const card = document.getElementById("cardnum").value;
     const expdate = document.getElementById("expnum").value;
     const cvc = document.getElementById("cvc").value;
@@ -43,6 +43,23 @@
 
     const ticketId = "Ticket-" + Math.floor(Math.random() * 9999);
 
+  try{
+    const myticket = {
+        sessionid: orderData.concertName,
+        seatid: orderData.seats
+    };
+
+    const response = await fetch('/ticket',{
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(myticket)
+    });
+
+    const result = await response.json();
+
+    if (result.success){
     sessionStorage.removeItem("myOrder");
 
     document.getElementById("checkout").style.display = "none";
@@ -50,4 +67,10 @@
     document.getElementById("concert").innerText = orderData.concertName;
     document.getElementById("ticket-seats").innerText = orderData.seats;
     document.getElementById("id").innerText = ticketId;
+  } else{
+    alert("Fail to save ticket in database")
   }
+} catch (error){
+  console.error("Server connection failed", error);
+};
+}
