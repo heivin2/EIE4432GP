@@ -14,8 +14,8 @@
 <style>
   .available{
     display: flex;
-    padding: 100px;
-    height: 250px;
+    padding: 10px;
+    min-height: 250px;
     border: 1px solid #ccc;
   }
 
@@ -65,14 +65,28 @@
                 <p class="container text-center text-secondary" style="font-size: 14px;">You can view your ticket history here.</p>
             </session>
         
-            <div class="availableticket">
+            <div class="availableticket flex-column">
                 <div style="font-size: 20px; font-weight: bold;">Available</div>
-                <div class="available" ></div>
+                <div class="available row" >
+                    <div class="Ticket d-block overflow-none border rounded mb-2">
+                        <h1>Concert Name</h1>
+                        <h2>Name</h2>
+                        <h3>Time - Venue</h3>
+                        <h4>SeatID</h4>
+                    </div>
+                    <div class="Ticket d-block overflow-none border rounded">
+                        <h1>Concert Name</h1>
+                        <h2>Name</h2>
+                        <h3>Time - Venue</h3>
+                        <h4>SeatID</h4>
+                    </div>
+                    
+                </div>
             </div>
 
-            <div class="unavailableticket" style="margin-top: 30px;">
+            <div class="unavailableticket mt-30 flex-column d-flex flex-warp">
                 <div style="font-size: 20px; font-weight: bold;">Unavailable</div>
-                <div class="available" ></div>
+                <div class="available row" ></div>
             </div>
         </div>
     </main>

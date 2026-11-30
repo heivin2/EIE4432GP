@@ -14,6 +14,7 @@ import concert from "./concert.js";
 import sessions from "./concert_session.js";
 import payment from "./payment.js";
 import passport from "passport";
+import my_ticket from './ticket.js';
 const app = express();
 const PORT = 8080;
 
@@ -61,6 +62,7 @@ app.use('/signin', signin);
 app.use('/concerts', concert);
 app.use("/sessions", sessions);
 app.use("/ticket", payment);
+app.use("/my_ticket", my_ticket);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
@@ -76,10 +78,6 @@ app.get("/support", (req, res) => {
 
 app.get("/about", (req, res) => {
   res.render("about.ejs");
-});
-
-app.get("/my_ticket" ,requireLogin ,(req, res) => {
-  res.render("my_ticket.ejs");
 });
 
 app.get("/menu.html", requireLogin, (req, res) => {
