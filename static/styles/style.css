@@ -21,3 +21,7 @@ a {
     color: inherit;
 }
 
+.form-style{
+  max-width: 330px;
+  padding: 1rem;
+}
