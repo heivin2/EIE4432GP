@@ -108,6 +108,10 @@ app.get("/signin", (req, res) => {
   res.render("signin.ejs");
 });
 
+app.use((req, res) => {
+  res.status(404).send('404 Not Found');
+});
+
 app.listen(PORT, async () => {
   console.log(`Server is listening on http://0.0.0.0:${PORT}`);
   await check_db_connection();
