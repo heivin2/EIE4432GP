@@ -1,6 +1,6 @@
 /*
-Student ID: 26015839D
-Student Name: Chui Chun Hei
+Student ID: 26015839D, 26015388d
+Student Name: Chui Chun Hei, Kwok Chun Lai
 */
 
 document.addEventListener('DOMContentLoaded', async () => {
