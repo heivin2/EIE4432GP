@@ -34,8 +34,10 @@
     const day = expdate.slice(4,5);
     if (month < 1 || month >12){
       alert("Please enter a valid month")
+      return;
     } else if(day < 1 || day >31){
       alert("Please enter a valid day")
+      return;
     }
     
     if (cvc < 3) {
