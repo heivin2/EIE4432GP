@@ -66,7 +66,7 @@ function checkout() {
   let totalSeats = document.querySelectorAll(".seat.selected").length;
 
   const orderData = {
-    concertName: "abc",
+    concertName: ConcertName,
     seats: selectedSeats,
     totalPrice: totalSeats * session.price,
     concertTime: session.Time,

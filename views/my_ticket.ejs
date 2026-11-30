@@ -12,8 +12,8 @@
 <style>
   .available{
     display: flex;
-    padding: 100px;
-    height: 250px;
+    padding: 4px;
+    min-height: 200px;
     border: 1px solid #ccc;
   }
 
@@ -41,15 +41,20 @@
                 <p class="container text-center text-secondary" style="font-size: 14px;">You can view your ticket history here.</p>
             </session>
         
-            <div class="availableticket">
-                <div style="font-size: 20px; font-weight: bold;">Available</div>
-                <div class="available" ></div>
+            <div class="availableticket flex-column">
+                <div style="font-size: 20px; font-weight: bold;">History</div>
+                <div class="available row" >
+                    <% Ticket.forEach((concert, count1) => { %>
+                      <div class="Ticket d-block overflow-none border rounded mb-2">
+                        <h1><%= concert.name %></h1>
+                        <h2><%= username %></h2>
+                        <h3><%= concert.date %> - <%= concert.venue %></h3>
+                        <h4><%= seatID[count1] %></h4>
+                      </div>
+                    <% }); %>
+                </div>
             </div>
 
-            <div class="unavailableticket" style="margin-top: 30px;">
-                <div style="font-size: 20px; font-weight: bold;">Unavailable</div>
-                <div class="available" ></div>
-            </div>
         </div>
     </main>
 
