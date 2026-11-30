@@ -23,7 +23,7 @@ router.get('/', async (req,res) => {
     else {
         const userID = req.user.id;
         const Ticket = await fecth_Ticket(userID);
-        res.render('my_ticket.ejs', {username: req.user.username, Ticket: Ticket.concert_info, seatID: Ticket.seatID});
+        return res.render('my_ticket.ejs', {username: req.user.username, Ticket: Ticket.concert_info, seatID: Ticket.seatID});
     }
 });
 export default router;
