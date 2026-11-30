@@ -2,7 +2,7 @@ import http from "http";
 import { URL } from "url";
 import express from "express";
 import session from 'express-session'
-import {client, db} from "./db.js";
+import {client, db, ObjectId} from "./db.js";
 import login from './login.js'
 import signin from './signin.js'
 // import login from "./login.js";
@@ -51,9 +51,22 @@ app.use(
 );
 app.use(passport.initialize());
 app.use(passport.session());
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   res.locals.isAuthenticated = req.isAuthenticated();
-  next();
+  if (!res.locals.isAuthenticated) {
+    res.locals.currentUser = null;
+    return next();
+  }
+
+  try {
+    res.locals.currentUser = await db.collection('users').findOne(
+      { _id: new ObjectId(req.user.id) },
+      { projection: { _id: 0, username: 1, ProfileImage: 1 } }
+    );
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 app.use(express.urlencoded({ extended: false}));
 app.use('/', login);
