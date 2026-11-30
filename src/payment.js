@@ -13,8 +13,8 @@ async function TicketSend(userid, sessionid, seatid){
         };
         await db.collection('ticket').insertOne(newticket);
         seatid.forEach(async (seat)=>{
-            const seatZone = seat.slice(1);
-            const seatNum = parseInt(seat.slice(0,1));
+            const seatZone = seat.slice(0,1);
+            const seatNum = parseInt(seat.slice(1));
             const result = await db.collection('concert').updateOne({"Session._id": new ObjectId(sessionid)},{ "$push" : {[`Session.$.seats.booked_${seatZone}`] :  seatNum } });
             console.log(result);    
             
