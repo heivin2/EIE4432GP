@@ -6,7 +6,6 @@
 <style>
   body { font-family: sans-serif; text-align: center; padding: 20px; }
 
-  /* 1. The Stage */
   .stage {
     width: 300px;
     height: 40px;
@@ -19,14 +18,12 @@
     letter-spacing: 2px;
   }
 
-  /* 2. The Venues Container */
-  .venues-container {
+  .venuescontainer {
     display: flex;
     justify-content: center;
-    gap: 60px; /* Space between the two venues */
+    gap: 60px;
   }
 
-  /* Individual Venue */
   .venue {
     border: 2px solid #333;
     padding: 20px;
@@ -36,7 +33,6 @@
 
   .venue h3 { margin-top: 0; }
 
-  /* 3. The Seats */
   .grid{
     display: grid;
     grid-template-columns: repeat(3, 40px);
@@ -56,13 +52,11 @@
     font-size: 12px;
   }
 
-  /* Seat States */
   .seat:hover { background-color: #ddd; }
   .seat.selected { background-color: #0d6efd; color: white; border-color: #0d6efd; }
   .seat.booked { background-color: #dc3545; color: white; cursor: not-allowed; border-color: #dc3545;}
   .seat.maintenance { background-color: #9e9592; color: white; cursor: not-allowed; border-color: #a19e95; }
 
-  /* 4. Summary Area */
   .summary {
     margin-top: 40px;
     padding: 20px;
@@ -87,8 +81,7 @@
 <div class="stage">STAGE</div>
 
  
-  <div class="venues-container">
-    <!-- Venue 1 (Left) -->
+  <div class="venuescontainer">
     <div class="venue">
       <h3>Section A (Left)</h3>
       <div class="grid">
@@ -113,7 +106,6 @@
       </div>
     </div>
 
-    <!-- Venue 2 (Right) -->
     <div class="venue">
       <h3>Section B (Right)</h3>
       <div class="grid">

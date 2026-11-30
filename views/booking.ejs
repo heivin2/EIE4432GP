@@ -12,7 +12,6 @@
     crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/styles/style.css">
   <style>
-    /* 1. The Stage */
     .stage {
       width: 10%;
       height: 40px;
@@ -25,15 +24,12 @@
       letter-spacing: 2px;
     }
 
-    /* 2. The Venues Container */
-    .venues-container {
+    .venuescontainer {
       display: flex;
       justify-content: center;
-      gap: 60px;
-      /* Space between the two venues */
+      gap: 60px;/
     }
 
-    /* Individual Venue */
     .venue {
       border: 2px solid #333;
       padding: 20px;
@@ -45,7 +41,6 @@
       margin-top: 0;
     }
 
-    /* 3. The Seats */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 40px);
@@ -65,7 +60,6 @@
       font-size: 12px;
     }
 
-    /* Seat States */
     .seat:hover {
       background-color: #ddd;
     }
@@ -90,7 +84,6 @@
       border-color: #a19e95;
     }
 
-    /* 4. Summary Area */
     .summary {
       margin-top: 40px;
       padding: 20px;
@@ -113,8 +106,7 @@
     </div>
     <div class="map-container text-center col-12">
       <div class="stage">STAGE</div>
-      <div class="venues-container">
-        <!-- Venue 1 (Left) -->
+      <div class="venuescontainer">
         <div class="venue">
           <h3>Section A (Left)</h3>
           <div class="grid">
@@ -139,7 +131,6 @@
           </div>
         </div>
 
-        <!-- Venue 2 (Right) -->
         <div class="venue">
           <h3>Section B (Right)</h3>
           <div class="grid">

@@ -1,10 +1,70 @@
-{
-  "name": "The BIG WHOP OP",
-  "date": "2027-01-12",
-  "venue": "Hong Kong Coliseum",
-  "price": 50,
-  "image": "assets/Concert1.webp",
+{"_id":{
+   "$oid": "6b09a6b616ff44017d86413f"
+},
+  "name": "The Northern Light",
+  "date": "2027-08-23",
+  "venue": "Warehouse",
+  "price": 260,
+  "image": "assets/Concert4.jpg",
   "Gender": "Male",
-  "Language": "Chinese",
-  "expired": false
+  "Language": "English",
+  "expired": false,
+  "Session":[
+    {
+      "Time": {
+        "$date": "2027-08-23T19:00:00.000Z"
+      },
+      "Venue": "Warehouse",
+      "price": 260,
+      "soldOut": false,
+      "seats": {
+        "booked_A": [
+          
+        ],
+        "booked_B": [
+          5
+        ],
+        "maintenance_A": [
+          3
+        ],
+        "maintenance_B": [
+          1
+        ]
+      },
+      "total": 40,
+      "_id": {
+        "$oid": "6b0cf25c04f08efe755f0155"
+      }
+    },
+    {
+      "Time": {
+        "$date": "2027-08-25T21:00:00.000Z"
+      },
+      "Venue": "Warehouse",
+      "price": 260,
+      "soldOut": false,
+      "seats": {
+        "booked_A": [
+          6
+        ],
+        "booked_B": [
+          2
+        ],
+        "maintenance_A": [
+          2
+        ],
+        "maintenance_B": [
+          
+        ]
+      },
+      "total": 40,
+      "_id": {
+        "$oid": "6b0cf6a104f08efe755f0156"
+      }
+    }
+    
+  ],"description": "Ready to hear a concert with the voice as beautiful as the Northern Light? Ready or not, here they come\n"
+  
+
+  
 }
