@@ -13,6 +13,17 @@
     const expdate = document.getElementById("expnum").value;
     const cvc = document.getElementById("cvc").value;
 
+    if (card === "") {
+      alert("Please enter a card number.");
+      return;
+    } else if (card.toLowerCase() === "fail") {
+      alert("Payment Declined!");
+      return;
+    } else if(card.length < 16 || card.length > 16 || isNaN("")){
+      alert("Credit card number should be in 16 digits and contains only number")
+      return;
+    }
+
     if (expdate === "") {
       alert("Please enter the expire date.");
       return;
@@ -32,16 +43,7 @@
       return;
     } 
 
-    if (card === "") {
-      alert("Please enter a card number.");
-      return;
-    } else if (card.toLowerCase() === "fail") {
-      alert("Payment Declined!");
-      return;
-    } else if(card.length < 16 || card.length > 16){
-      alert("Credit card number should be in 16 digits")
-      return;
-    }
+    
 
     alert("Processing... Payment Successful!");
 
