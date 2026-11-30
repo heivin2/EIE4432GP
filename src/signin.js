@@ -6,7 +6,9 @@ import crypto from "crypto";
 import { openAsBlob } from "fs";
 import formidable from 'formidable';
 import fs from 'node:fs/promises';
-const form = formidable({});    
+const form = formidable({
+    filter: ({ originalFilename }) => Boolean(originalFilename),
+});
 const router = express.Router();
 const user = db.collection("users");
 
