@@ -35,7 +35,7 @@ router.post('/', async (req, res)=>{
         res.status(404).send("session not found");
         return;
       }
-      const session = await fetch_seats(id);
+      const session = await fetch_session(id);
       if (!session) {
         res.status(404).send("session not found");
       } else {

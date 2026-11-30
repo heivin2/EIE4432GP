@@ -53,6 +53,10 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.isAuthenticated = req.isAuthenticated();
+  if (req.isAuthenticated()){
+    res.locals.user.id = req.user.id;
+    res.locals.user.username = req.user.username;
+  }
   next();
 });
 app.use(express.urlencoded({ extended: false}));
@@ -65,6 +69,7 @@ app.use("/my_ticket", my_ticket);
 app.use("/assets", express.static("static/assets"));
 app.use("/scripts", express.static("static/scripts"));  
 app.use("/styles", express.static("static/styles"));  
+app.use('/ProfileImage',express.static("ProfileImage"));
 app.get("/", async (req, res) => {
   res.render("index.ejs");
 });

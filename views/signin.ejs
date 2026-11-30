@@ -21,20 +21,29 @@
     </header>
     <main class="container d-flex flex-column align-items-center py-4 bg-1 form-style">
         <h1 class="text-center my-5">Sign in</h1>
-        <form action="/signin/post" method="post">
+        <form action="/signin/post" method="post" enctype="multipart/form-data">
             <section>
                 <label class="form-label" for="username">Username</label>
                 <input id="username" class="form-control max-w-50" name="username" type="text" placeholder="username"
-                    required autofocus>
+                required autofocus>
+            </section>
+            <section>
+                <label class="form-label" for="current-email">Password</label>
+                <input id="current-email" class="form-control" name="email" type="email" placeholder="abc@example.com"
+                    required>
             </section>
             <section>
                 <label class="form-label" for="current-password">Password</label>
                 <input id="current-password" class="form-control" name="password" type="password" placeholder="password"
                     required>
             </section>
+                        <section>
+                <label class="form-label" for="current-image">Profile Image(empty for default)</label>
+                <input type="file" id="imageInput" name="image" accept="image/*">
+            </section>
             <button type="submit" class="btn-solid btn btn-success align-self-start my-3">Sign in</button>
-            <a href="/login" class="text-primary">Have Account? Login</a>
         </form>
+            <a href="/login" class="text-primary">Have Account? Login</a>
     </main>
     <footer class="bg-dark w-100 py-4 mt-auto">
         <%- include("partials/footer.ejs") %>

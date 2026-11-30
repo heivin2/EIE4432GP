@@ -4,11 +4,13 @@ import passport from "passport";
 import LocalStrategy from "passport-local";
 import crypto from "crypto";
 import { openAsBlob } from "fs";
-
+import formidable from 'formidable';
+import fs from 'node:fs/promises';
+const form = formidable({});    
 const router = express.Router();
 const user = db.collection("users");
 
-async function CreateAccount(username, password) {
+async function CreateAccount(username, password, email, ProfileImage) {
     
     const salt = crypto.randomBytes(16);
     
@@ -19,16 +21,34 @@ async function CreateAccount(username, password) {
         
         await user.insertOne({
             username,
+            email : email,
+            ProfileImage: ProfileImage,
             salt,
             hashed_password: hashedPassword
         });
     });
+
+
     return true;
 }
-
 router.post('/post', async (req,res)=>{
-    const {username, password} = req.body;
-    const signin = await CreateAccount(username, password);
-    console.log(signin);
+    const [fields, files] = await form.parse(req);
+    const username = fields.username?.[0];
+    const password = fields.password?.[0];
+    const email = fields.email?.[0];
+    const image = await files.image?.[0];
+    let imageUrl = "";
+    if (!image) {
+        imageUrl = "";
+    }
+    else{
+        const fileBuffer = await fs.readFile(image.filepath);
+        const imageBase64 = fileBuffer.toString("base64");
+        imageUrl = `data:${image.mimetype};base64,${imageBase64}`;
+        console.log(imageUrl);
+    }
+    const signin = await CreateAccount(username, password, email, imageUrl);
+    res.redirect('/login');
+    
 });
 export default router;
